@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
+
+    --primary: 220 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 220 20% 25%;
+
+    --muted: 220 15% 93%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 260 40% 92%;
+    --accent-foreground: 260 30% 30%;
+
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 220 70% 55%;
+
+    --radius: 0.875rem;
+
+    /* Custom tokens */
+    --pastel-blue: 210 60% 92%;
+    --pastel-blue-foreground: 210 50% 30%;
+    --pastel-green: 145 45% 90%;
+    --pastel-green-foreground: 145 40% 25%;
+    --pastel-lavender: 260 40% 93%;
+    --pastel-lavender-foreground: 260 30% 30%;
+    --pastel-peach: 20 60% 92%;
+    --pastel-peach-foreground: 20 50% 30%;
+    --pastel-yellow: 45 60% 90%;
+    --pastel-yellow-foreground: 45 50% 25%;
+
+    --status-good: 145 60% 45%;
+    --status-warning: 40 90% 55%;
+    --status-danger: 0 72% 55%;
+
+    --shadow-soft: 0 2px 12px -2px hsl(220 20% 15% / 0.06);
+    --shadow-card: 0 4px 24px -4px hsl(220 20% 15% / 0.08);
+    --shadow-elevated: 0 8px 32px -8px hsl(220 20% 15% / 0.12);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .card-pastel-blue {
+    background-color: hsl(var(--pastel-blue));
+    color: hsl(var(--pastel-blue-foreground));
+  }
+  .card-pastel-green {
+    background-color: hsl(var(--pastel-green));
+    color: hsl(var(--pastel-green-foreground));
+  }
+  .card-pastel-lavender {
+    background-color: hsl(var(--pastel-lavender));
+    color: hsl(var(--pastel-lavender-foreground));
+  }
+  .card-pastel-peach {
+    background-color: hsl(var(--pastel-peach));
+    color: hsl(var(--pastel-peach-foreground));
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+/* Typing animation */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s infinite;
+  margin-left: 2px;
+  color: hsl(var(--primary));
+}
+
+/* Sidebar slide */
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.animate-slide-in-left {
+  animation: slide-in-left 0.25s ease-out;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 24px -4px rgba(0,0,0,0.1) !important;
+}
+.leaflet-popup-content {
+  margin: 12px 16px !important;
+  font-size: 13px !important;
+}
